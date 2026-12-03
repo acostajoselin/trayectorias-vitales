@@ -311,7 +311,7 @@ async function enviar(){
     console.error(e);S.enviando=false;
     const t=String(e?.message||e?.statusCode||'');
     const m=e?.code==='foto'?e.message:/exceeded|too large|413/i.test(t)?'Un archivo es demasiado grande (máximo 20 MB).':/row-level|policy|403|401|JWT/i.test(t)?'No tiene permiso para enviar. Cierre sesión, vuelva a ingresar e intente de nuevo.':'No se pudo enviar. Revise su conexión e intente de nuevo.';
-    S.errs=[m];renderContar();
+  S.errs=[m,'Detalle técnico: '+(e?.message||e?.error||e?.statusCode||String(e))];renderContar();
   }
 }
 
