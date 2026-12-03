@@ -8,7 +8,7 @@ const DIAS_ARCHIVOS=7;   /* días que se guardan las fotos y audios originales d
 /* ================= CONFIGURACIÓN (personalice aquí) ================= */
 const CONFIG={
   institucion:'[Nombre de la institución]',
-  nit:'…', direccion:'…', correo:'…', politica:'…',
+  nit:'…', direccion:'…', correo:'…', politica:'/privacidad.html',
   whatsapp:'573006974435',   /* número del proyecto (solo se usa en los enlaces, no se muestra) */
   plazoAnios:10, version:'TV-CI-2026-12',
   youtube:'https://www.youtube.com/playlist?list=PLaWId9HCBl1k',   /* lista o canal de YouTube */
@@ -101,6 +101,7 @@ function renderInicio(){
       <p>Con gusto le acompañamos en un encuentro virtual o compartiendo un café, como prefiera.</p>
       <a class="btn sec sm" href="${WA}?text=${encodeURIComponent('Hola, me gustaría conversar sobre Trayectorias Vitales antes de contar mi historia')}" target="_blank" rel="noopener">Agendar un café o encuentro</a>
     </div>
+    <p class="small muted" style="text-align:center;margin-top:18px"><a href="/privacidad.html">Política de privacidad</a></p>
   </section>`;
 }
 function ejemplos(){return `
@@ -198,7 +199,7 @@ function paso4(){const C=CONFIG;return `
   <details><summary>1. Sobre el proyecto y el responsable</summary><p>Trayectorias Vitales reconoce y comparte historias de vida de la comunidad. Con su texto o audio y sus fotografías, el equipo escribe un guion y produce una narrativa digital (video con su voz o una locución, sus imágenes y música).</p><p class="small">Responsable: ${esc(C.institucion)}, NIT ${esc(C.nit)}, ${esc(C.direccion)}, correo ${esc(C.correo)}, <a href="${WA}" target="_blank" rel="noopener">WhatsApp del proyecto</a>.</p></details>
   <details><summary>2. Qué puede hacer la institución con su material</summary><ol><li>Transcribir su audio y editar su texto para escribir el guion, sin cambiar el sentido de lo que usted contó.</li><li>Producir la narrativa digital: montaje, locución, música, subtítulos y traducción.</li><li>Publicar la pieza final y fragmentos de ella, solo en los medios que usted marque con «Sí».</li><li>Conservar el material en el archivo del proyecto con fines de memoria, docencia e investigación.</li></ol><p>Es una <b>licencia gratuita y no exclusiva</b>: usted sigue siendo el autor y dueño de su historia.</p></details>
   <details><summary>3. Condiciones de la licencia</summary><ul><li><b>Sin fines de lucro.</b> No se venderá ni se usará en publicidad comercial; otro uso requiere nueva autorización escrita.</li><li><b>Territorio y plazo.</b> Mundial, por ${C.plazoAnios} años desde la firma, salvo que la revoque antes.</li><li><b>Medios nuevos.</b> No cubre medios distintos a los de la lista; para otros se le pedirá permiso de nuevo.</li><li><b>Crédito y respeto.</b> Su nombre aparecerá como usted lo indique. Nada se editará de forma que altere su historia o afecte su honra.</li><li><b>Gratuidad.</b> No recibe pago ni paga nada por participar.</li></ul></details>
-  <details><summary>4. Sus datos personales y sus derechos</summary><p>Según la Ley 1581 de 2012 y el Decreto 1377 de 2013, usted autoriza de manera previa, expresa e informada el tratamiento de sus datos de identificación y contacto, su relato, su imagen y su voz, solo para las finalidades de este documento.</p><p>Plataformas como YouTube y algunas redes guardan la información en servidores fuera de Colombia; al autorizarlas, acepta esa transferencia.</p><p>Usted puede conocer, actualizar y rectificar sus datos; pedir prueba de esta autorización; saber cómo se han usado; revocarla o pedir que se borren; consultarlos gratis y quejarse ante la Superintendencia de Industria y Comercio. Escriba a ${esc(C.correo)} o al <a href="${WA}" target="_blank" rel="noopener">WhatsApp del proyecto</a>. Las consultas se responden en máximo 10 días hábiles y los reclamos en máximo 15. Política de tratamiento: ${esc(C.politica)}.</p></details>
+  <details><summary>4. Sus datos personales y sus derechos</summary><p>Según la Ley 1581 de 2012 y el Decreto 1377 de 2013, usted autoriza de manera previa, expresa e informada el tratamiento de sus datos de identificación y contacto, su relato, su imagen y su voz, solo para las finalidades de este documento.</p><p>Plataformas como YouTube y algunas redes guardan la información en servidores fuera de Colombia; al autorizarlas, acepta esa transferencia.</p><p>Usted puede conocer, actualizar y rectificar sus datos; pedir prueba de esta autorización; saber cómo se han usado; revocarla o pedir que se borren; consultarlos gratis y quejarse ante la Superintendencia de Industria y Comercio. Escriba a ${esc(C.correo)} o al <a href="${WA}" target="_blank" rel="noopener">WhatsApp del proyecto</a>. Las consultas se responden en máximo 10 días hábiles y los reclamos en máximo 15. Política de tratamiento: <a href="${esc(C.politica)}" target="_blank" rel="noopener">ver política de privacidad</a>.</p></details>
   <details><summary>5. Menores de edad y cómo retirar su autorización</summary><p>Si el participante es menor de 18 años, firma su madre, padre o representante legal, después de escuchar su opinión. Prima el interés superior del menor: no se publican datos que permitan ubicarlo.</p><p>Puede revocar la autorización, total o parcialmente, por los canales anteriores. En 15 días hábiles la institución retirará la pieza de sus canales propios. Los usos ya hechos no se pueden deshacer, y la institución no controla las copias que terceros hayan hecho en internet. Participar es voluntario y retirarse no tiene consecuencias.</p></details>
 
   <h3 style="margin-top:22px">¿Dónde autoriza publicar su historia?</h3>
@@ -311,7 +312,7 @@ async function enviar(){
     console.error(e);S.enviando=false;
     const t=String(e?.message||e?.statusCode||'');
     const m=e?.code==='foto'?e.message:/exceeded|too large|413/i.test(t)?'Un archivo es demasiado grande (máximo 20 MB).':/row-level|policy|403|401|JWT/i.test(t)?'No tiene permiso para enviar. Cierre sesión, vuelva a ingresar e intente de nuevo.':'No se pudo enviar. Revise su conexión e intente de nuevo.';
-  S.errs=[m,'Detalle técnico: '+(e?.message||e?.error||e?.statusCode||String(e))];renderContar();
+    S.errs=[m,'Detalle técnico: '+(e?.message||e?.error||e?.statusCode||String(e))];renderContar();
   }
 }
 
@@ -494,11 +495,40 @@ async function renderEnvio(){
   ${e.archivos_borrados?'<p class="small muted">Las fotos originales ya se borraron: publique con el video o el enlace de YouTube.</p>':`<p class="f">Fotos a publicar <small>(máx. 6; la primera marcada será la portada; se guardan copias permanentes)</small></p><div class="photos">${(e.fotos||[]).map((f,i)=>U[f.path]?`<label><img src="${esc(U[f.path])}" alt="${esc(f.pie||'Foto '+(i+1))}"><input type="checkbox" data-pf="${i}" ${i<3?'checked':''} aria-label="Publicar foto ${i+1}"></label>`:'').join('')}</div>`}
   <div id="p-err"></div><button class="btn wide" id="publicar" style="margin-top:14px">Publicar historia</button>
   <p class="small muted">Antes de publicar, confirme con la persona el resultado final.${e.terceros?' Verifique que el Anexo A esté firmado.':''}</p>`}</div>
+  <details class="card" style="padding:0 16px"><summary>Modificar la historia</summary>
+  <p class="small muted">Corrija datos o el texto. El consentimiento y la firma no se modifican: son la prueba de la autorización.</p>
+  <label class="f" for="m-nom">Nombres y apellidos</label><input id="m-nom" type="text" value="${esc(d.nombre)}">
+  <label class="f" for="m-tipo">Tipo de documento</label><select id="m-tipo">${['CC','TI','CE','PPT','PA'].map(t=>`<option ${t===d.tipo?'selected':''}>${t}</option>`).join('')}</select>
+  <label class="f" for="m-num">Número de documento</label><input id="m-num" type="text" value="${esc(d.numero)}">
+  <label class="f" for="m-exp">Lugar de expedición</label><input id="m-exp" type="text" value="${esc(d.exp||'')}">
+  <label class="f" for="m-ciu">Ciudad</label><input id="m-ciu" type="text" value="${esc(d.ciudad)}">
+  <label class="f" for="m-cel">Celular</label><input id="m-cel" type="tel" value="${esc(d.cel)}">
+  <label class="f" for="m-mail">Correo</label><input id="m-mail" type="email" value="${esc(d.correo||'')}">
+  <label class="f" for="m-com">Comunidad o programa</label><input id="m-com" type="text" value="${esc(d.comunidad||'')}">
+  <label class="f" for="m-txt">Texto de la historia <small>${e.modalidad==='texto'?'':'(puede pegar aquí la transcripción del audio)'}</small></label><textarea id="m-txt" style="min-height:200px">${esc(e.texto||'')}</textarea>
+  <button class="btn sm" id="m-guardar" style="margin:12px 0 16px">Guardar cambios</button></details>
+  <div class="card" style="border:1px solid var(--bad)"><h3>Eliminar historia</h3><p class="small">Borra el registro, el consentimiento con la firma, el texto, las fotos y el audio. <b>No se puede deshacer.</b> Después, la persona podrá enviar una historia nueva con el mismo correo. Úselo para envíos de prueba, para que la persona empiece de nuevo o cuando revoque su autorización.</p><button class="btn danger sm" id="a-borrar">Eliminar esta historia</button></div>
   </section>`;
   $('#volver').addEventListener('click',()=>{adminSel=null;renderAdmin();scrollTo(0,0)});
   $('#a-guardar').addEventListener('click',async()=>{const{error}=await sb.from('envios').update({estado:$('#a-est').value,nota:$('#a-nota').value.slice(0,4000),actualizado:Date.now()}).eq('uid',e.id);toast(error?'No se pudo guardar.':'Guardado.');if(!error){Object.assign(e,{estado:$('#a-est').value,nota:$('#a-nota').value})}});
   $('#cp-txt')?.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(e.texto);toast('Texto copiado.')}catch(x){toast('No se pudo copiar.')}});
   $('#publicar')?.addEventListener('click',()=>publicar(e,credito,U));
+  $('#m-guardar').addEventListener('click',async()=>{const b=$('#m-guardar');
+    const nd={...d,nombre:$('#m-nom').value.trim(),tipo:$('#m-tipo').value,numero:$('#m-num').value.trim(),exp:$('#m-exp').value.trim(),ciudad:$('#m-ciu').value.trim(),cel:$('#m-cel').value.trim(),correo:$('#m-mail').value.trim(),comunidad:$('#m-com').value.trim()};
+    if(nd.nombre.length<3){toast('Escriba el nombre.');return}
+    b.disabled=true;const texto=$('#m-txt').value.slice(0,20000);
+    const{error}=await sb.from('envios').update({d:nd,texto,actualizado:Date.now()}).eq('uid',e.id);b.disabled=false;
+    if(error){toast('No se pudo guardar.');return}
+    Object.assign(e,{d:nd,texto});toast('Cambios guardados.');renderEnvio()});
+  $('#a-borrar').addEventListener('click',async()=>{const b=$('#a-borrar');
+    if(e.pub&&pubs.some(p=>p.id===e.pub)){toast('Esta historia está publicada. Primero despublíquela en Admin → Publicadas.');return}
+    if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='¿Seguro? Se borra todo. Toque de nuevo';return}
+    b.disabled=true;b.textContent='Eliminando…';
+    const paths=[...(e.fotos||[]).map(f=>f.path),e.audio?.path].filter(Boolean);
+    if(paths.length&&!e.archivos_borrados)await sb.storage.from('envios').remove(paths);
+    const{error}=await sb.from('envios').delete().eq('uid',e.id);
+    if(error){b.disabled=false;b.textContent='Eliminar esta historia';toast('No se pudo eliminar.');return}
+    toast('Historia eliminada.');adminSel=null;envios=envios.filter(x=>x.id!==e.id);renderAdmin();cargarAdmin()});
 }
 async function publicar(e,credito,U){
   const err=m=>{$('#p-err').innerHTML=`<div class="err" role="alert">${esc(m)}</div>`};
