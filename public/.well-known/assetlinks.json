@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "app.vercel.trayectorias_vitales.twa",
+        "sha256_cert_fingerprints": ["32:6D:76:23:20:0E:2E:AF:7C:A8:AB:27:3C:94:69:21:8F:99:6A:06:AC:D8:20:43:E0:32:5B:B8:DC:CC:9E:55"]
+      }
+    }]
