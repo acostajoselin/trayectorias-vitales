@@ -1,0 +1,11 @@
+{
+  "name": "trayectorias-vitales",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "App Trayectorias Vitales: historias de vida con consentimiento informado, galería y comentarios moderados (Vercel + Supabase).",
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.4"
+  }
+}
